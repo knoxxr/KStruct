@@ -110,6 +110,14 @@ def main() -> None:
 
         print(f"KStruct {build_info()}")
         sys.exit(0)
+    if "--mcp" in sys.argv:
+        from kstruct.mcp_server import run_stdio_server
+
+        sys.exit(run_stdio_server())
+    if len(sys.argv) > 1 and sys.argv[1] == "solve":
+        from kstruct.headless import cli_solve
+
+        sys.exit(cli_solve(sys.argv[2:]))
     if "--selftest" in sys.argv:
         sys.exit(selftest())
     if "--selftest-gui" in sys.argv:
